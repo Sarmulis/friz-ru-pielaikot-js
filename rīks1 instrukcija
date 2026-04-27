@@ -1,0 +1,9 @@
+1. Saglabā `hair-try-on.html` kā failu
+2. Palaid to pārlūkā (double-click)
+3. Izvēlies foto, dzimumu, frizūru, krāsu
+4. Spied "Ģenerēt Promptu" → Automātiski nokopē gatavs prompts!
+5. Ej uz A1111 WebUI:
+   - Img2img → Inpaint
+   - Ielīmē promptu
+   - Maskē matus
+   - Generate!
