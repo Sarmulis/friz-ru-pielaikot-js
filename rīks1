@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <title>Mans Frizūru Rīks - AI Matu Maiņa</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: auto; padding: 20px; }
+        select, button { padding: 10px; margin: 5px; font-size: 16px; }
+        #prompt { width: 100%; height: 100px; font-family: monospace; }
+        #grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+        img { max-width: 200px; height: auto; border: 2px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>🎀 Mans AI Frizūru Izmēģinātājs</h1>
+    
+    <label>Ielādē savu foto:</label><br>
+    <input type="file" id="photo" accept="image/*"><br><br>
+    
+    <label>Dzimums/Vecums:</label>
+    <select id="gender">
+        <option value="sievietēm">Sievietēm</option>
+        <option value="vīriešiem">Vīriešiem</option>
+        <option value="meitenēm">Meitenēm</option>
+        <option value="puikām">Puikām</option>
+        <option value="omīšiem/opapām">Omīšiem/Opapām</option>
+    </select><br><br>
+    
+    <label>Frizūra:</label>
+    <select id="hairstyle">
+        <option value="garu viļņainu frizūru">Gara viļņota</option>
+        <option value="īsu bobu">Īss bobs</option>
+        <option value="buzz cut">Buzz cut</option>
+        <option value="viļnotu bobu">Viļnots bobs</option>
+        <option value="pixie cut">Pixie cut</option>
+        <option value="ponytail">Ponytail</option>
+    </select><br><br>
+    
+    <label>Krāsa:</label>
+    <select id="color">
+        <option value="zelta blondā">Zelta blonde</option>
+        <option value="melnā">Melna</option>
+        <option value="rozā">Rozā</option>
+        <option value="sudraba pelēkā">Sudraba pelēka</option>
+        <option value="tumši brūnā">Tumši brūna</option>
+    </select><br><br>
+    
+    <button onclick="generatePrompt()">📝 Ģenerēt Promptu A1111</button>
+    <button onclick="generateMatrix()">🧪 Testēt 4 Variantus (Matrix)</button><br><br>
+    
+    <textarea id="prompt" placeholder="Te parādīsies gatavs prompts..."></textarea><br>
+    
+    <h3>Rezultāti:</h3>
+    <div id="grid"></div>
+
+    <script>
+        const basePrompt = `Saglabā [PHOTO] (seju:1.4), (ādas tekstūru:1.3), (apgaismojumu:1.5) precīzi. Pilnībā noņem oriģinālos matus. Pievieno `;
+        
+        function generatePrompt() {
+            const photo = document.getElementById('photo').files[0]?.name || 'foto';
+            const gender = document.getElementById('gender').value;
+            const hairstyle = document.getElementById('hairstyle').value;
+            const color = document.getElementById('color').value;
+            
+            const fullPrompt = `${basePrompt}${hairstyle} ${color}, piemērotu ${gender}, (dabiska tekstūra:1.4), (matu līnija:1.5). Fotoreālistisks, Canon EOS R5 85mm f/1.8, HDR, 8K.`;
+            
+            document.getElementById('prompt').value = fullPrompt;
+            
+            // Kopē uz starpliktuvi
+            navigator.clipboard.writeText(fullPrompt).then(() => alert('Prompts nokopēts! Ielīmē A1111 txt2img/img2img.'));
+        }
+        
+        function generateMatrix() {
+            const variants = ['garu viļņainu frizūru zelta blondā', 'īsu bobu melnā', 'buzz cut tumši brūnā', 'viļnotu bobu sudraba'];
+            const matrixPrompt = basePrompt + variants.join(' | ') + ', fotoreālistisks...';
+            document.getElementById('prompt').value = matrixPrompt;
+            navigator.clipboard.writeText(matrixPrompt);
+            alert('Matrix prompts nokopēts! A1111: Script → Prompt matrix');
+        }
+    </script>
+</body>
+</html>
